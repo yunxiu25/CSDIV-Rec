@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.idea/
+
+# Experiment outputs (checkpoints / logs) — datasets under data/NYC|TKY|Gowalla-CA ARE tracked
+saved/
+log/
+log_tensorboard/
+*.pth
+*.log

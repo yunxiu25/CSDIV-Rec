@@ -1,0 +1,36 @@
+n_layers: 2
+n_heads: 2
+hidden_size: 300
+inner_size: 256
+hidden_dropout_prob: 0.5
+attn_dropout_prob: 0.5
+hidden_act: 'gelu'
+layer_norm_eps: 1e-12
+initializer_range: 0.02
+loss_type: 'CE'
+
+lambda: 1e-3
+
+plm_suffix: feat1CLS
+train_stage: transductive_ft  # / inductive_ft / transductive_ft
+plm_size: 1664   #1664,768
+adaptor_dropout_prob: 0.2
+adaptor_layers: [1664,300]
+temperature: 0.07
+n_exps: 4
+
+# ===== SDIV 空间深度工具变量 =====
+iv_dropout: 0.1          # 工具编码器/暴露网络 dropout
+iv_hidden_size: 128      # 工具编码器隐层
+lambda_iv: 0.1           # 一阶段矩条件损失权重 (Stage-1)
+lambda_orth: 0.05        # 正交性惩罚权重 (E[V|Z]=0 代理)
+geo_score_weight: 0.3    # 受控空间语境效应权重 beta (消融: 0 = 纯偏好效应)
+
+# ===== SDIV-G 净化图推理 (GCGR 优点融合) =====
+use_graph_refiner: False  # 主线 = 纯 SDIV (True = SDIV-G 变体, 消融开关)
+n_reason_turns: 2        # 多轮迭代精炼轮数 (对齐 MLCE-GCGR 的 LI=2)
+graph_prior_tau: 0.1     # 序列内语义边权 softmax 温度
+prior_mix_max: 0.3       # 语义先验在边权 logits 中的占比上限 (v1 实测无上限时 s->0.95 会复现 GCGR 捷径)
+prior_pca_dim: 256       # 语义先验 PCA 降维维度 (降低 refiner 计算开销)
+refiner_gamma_max: 0.2   # 安全门硬上界 |gamma|<=此值 (多种子实测无界 gamma 会冲到 ~0.8 损害性能)
+
